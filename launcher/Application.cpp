@@ -768,6 +768,9 @@ Application::Application(int& argc, char** argv) : QApplication(argc, argv)
         // Legacy settings
         m_settings->registerSetting("OnlineFixes", false);
 
+        // Debugging authentication issues on unreliable connections
+        m_settings->registerSetting("DebugSkipOwnershipVerification", false);
+
         // Native library workarounds
         m_settings->registerSetting("UseNativeOpenAL", false);
         m_settings->registerSetting("CustomOpenALPath", "");

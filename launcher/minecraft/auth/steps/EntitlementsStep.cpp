@@ -23,6 +23,15 @@ QString EntitlementsStep::describe()
 
 void EntitlementsStep::perform()
 {
+    if (APPLICATION->settings()->get("DebugSkipOwnershipVerification").toBool()) {
+        qWarning() << "Skipping Minecraft ownership verification (DebugSkipOwnershipVerification is enabled)";
+        m_data->minecraftEntitlement.ownsMinecraft = true;
+        m_data->minecraftEntitlement.canPlayMinecraft = true;
+        m_data->minecraftEntitlement.validity = Validity::Assumed;
+        emit finished(AccountTaskState::STATE_WORKING, tr("Skipped ownership verification"));
+        return;
+    }
+
     m_entitlements_request_id = QUuid::createUuid().toString(QUuid::WithoutBraces);
 
     QUrl url("https://api.minecraftservices.com/entitlements/license?requestId=" + m_entitlements_request_id);
